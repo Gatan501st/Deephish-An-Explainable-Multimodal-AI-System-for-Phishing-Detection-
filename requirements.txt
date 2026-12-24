@@ -1,0 +1,26 @@
+# Web app
+Flask
+flask-cors
+python-dotenv
+requests
+supabase
+
+# Email parsing
+eml-parser
+
+# Models
+torch
+transformers
+joblib
+numpy>=2.0
+pandas
+# The bundled models/*.pkl files were saved with this version
+scikit-learn==1.5.2
+
+# PDF export
+reportlab
+
+# nlu_evaluation.py only
+matplotlib
+seaborn
+tqdm
