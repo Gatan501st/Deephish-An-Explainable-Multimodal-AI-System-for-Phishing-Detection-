@@ -4,11 +4,17 @@ import hashlib
 import requests
 from time import sleep
 from pathlib import Path
+from dotenv import load_dotenv
 
-try:
-    from key import API_KEY
-except Exception:
-    API_KEY = os.getenv("VT_API_KEY", "")
+# Loaded here because this module is imported before modules.auth
+load_dotenv()
+
+API_KEY = os.getenv("VIRUSTOTAL_API_KEY") or os.getenv("VT_API_KEY", "")
+if not API_KEY:
+    try:
+        from key import API_KEY  # local, git-ignored fallback
+    except ImportError:
+        API_KEY = ""
 
 HEADERS = {"x-apikey": API_KEY}
 

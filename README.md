@@ -29,7 +29,7 @@ This system analyzes emails and URLs to detect phishing attempts through multipl
 
 ## Requirements
 
-- Python 3.8+ (required)
+- Python 3.10 to 3.13
 - pip, setuptools, wheel
 - Supabase account (free tier works)
 - VirusTotal API key (free tier: 4 requests/minute)
@@ -40,7 +40,7 @@ This system analyzes emails and URLs to detect phishing attempts through multipl
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/DeepPhish.git
+git clone https://github.com/Gatan501st/Deephish-An-Explainable-Multimodal-AI-System-for-Phishing-Detection-.git DeepPhish
 cd DeepPhish
 ```
 
@@ -52,7 +52,7 @@ Create virtual environment (all OS):
 python3 -m venv .venv
 ```
 
-Note: Ensure you have Python 3.8 or later installed. Check your version:
+Note: Ensure you have Python 3.10 to 3.13 installed. Check your version:
 
 ```bash
 python3 --version
@@ -430,14 +430,14 @@ mypy .
 - GPU support optional (speeds up NLU inference)
 - Stable internet connection for VirusTotal API
 
-**Developed on:** Various systems with Python 3.8+ support
+**Developed on:** Various systems with Python 3.10+ support
 
 ## Troubleshooting
 
-**Python version error?** This project requires Python 3.8 or later. Check your version:
+**Python version error?** This project requires Python 3.10 to 3.13. Check your version:
 
 ```bash
-python3 --version  # Should show 3.8.x or higher
+python3 --version  # Should show 3.10.x to 3.13.x
 ```
 
 **Virtual environment not active?**
