@@ -91,45 +91,24 @@ def verify_token(token: str) -> Optional[Dict[str, Any]]:
 
 def require_auth(f):
     """
-    Decorator to require authentication for API endpoints and web pages
-    Supports both API (Authorization header) and web (session/localStorage via redirect)
+    Decorator to require a valid Bearer token.
+
+    Every request without one gets a 401. HTML pages should not use this:
+    browsers don't send the token on page loads, so pages are served without
+    data and their JavaScript calls the protected API endpoints.
     """
     @wraps(f)
     def decorated_function(*args, **kwargs):
-        from flask import redirect, url_for
-        
-        # Check for token in Authorization header (API request)
         auth_header = request.headers.get("Authorization", "")
-        is_api_request = auth_header.startswith("Bearer ")
+        if not auth_header.startswith("Bearer "):
+            return jsonify({"error": "Authentication required", "code": "UNAUTHORIZED", "redirect": "/login"}), 401
         
-        if is_api_request:
-            # API request - check Authorization header
-            token = auth_header.replace("Bearer ", "")
-            user = verify_token(token)
-            
-            if not user:
-                return jsonify({"error": "Invalid or expired token", "code": "INVALID_TOKEN"}), 401
-            
-            # Attach user to request
-            request.current_user = user
-            return f(*args, **kwargs)
-        else:
-            # Web page request - check for token in session or query params
-            # For now, we'll check if it's a JSON request vs HTML request
-            wants_json = request.headers.get("Accept", "").startswith("application/json")
-            
-            # Try to get token from session (if we add session support) or require client-side redirect
-            # For now, return 401 and let client handle redirect
-            if wants_json:
-                return jsonify({"error": "Authentication required", "code": "UNAUTHORIZED", "redirect": "/login"}), 401
-            else:
-                # For HTML requests, check if user has token in localStorage (client-side)
-                # We can't access localStorage server-side, so we'll return the page
-                # and let JavaScript handle auth check
-                # Alternatively, we could use cookies/sessions
-                # For now, allow the page to load and let client-side JS handle auth
-                request.current_user = None  # Will be set by client-side JS if authenticated
-                return f(*args, **kwargs)
+        user = verify_token(auth_header.replace("Bearer ", ""))
+        if not user:
+            return jsonify({"error": "Invalid or expired token", "code": "INVALID_TOKEN"}), 401
+        
+        request.current_user = user
+        return f(*args, **kwargs)
     
     return decorated_function
 

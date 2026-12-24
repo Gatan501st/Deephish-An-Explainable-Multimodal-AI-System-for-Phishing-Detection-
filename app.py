@@ -597,6 +597,7 @@ def analyze_nlu_route():
 # Performs comprehensive analysis combining email and comment
 # -----------------------
 @app.route("/analyze/comprehensive", methods=["POST"])
+@require_auth
 def analyze_comprehensive_route():
     global LAST_RESULT
     data = request.get_json(force=True)
@@ -1288,21 +1289,18 @@ def admin_get_all_analyses_route():
 
 
 @app.route("/profile")
-@require_auth
 def profile_page():
     """User profile page"""
     return render_template("profile.html")
 
 
 @app.route("/history")
-@require_auth
 def history_page():
     """Analysis history page"""
     return render_template("history.html")
 
 
 @app.route("/settings")
-@require_auth
 def settings_page():
     """User settings page"""
     return render_template("settings.html")
